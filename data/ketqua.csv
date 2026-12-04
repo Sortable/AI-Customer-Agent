@@ -1,0 +1,9 @@
+﻿cau_hoi,mong_doi,tfidf,faiss_quy_tac,ket_hop,diem_faiss,ly_do
+Máy tính cá nhân của tôi nên mang lên khoang hay bỏ vào vali ký gửi?,2,2,2,2,0.885,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.
+Tôi có laptop trong vali thì nên để máy ở hành lý nào?,2,2,2,2,0.901,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.
+Túi mang lên máy bay của mình lớn hơn kích cỡ cho phép thì xử lý sao?,1,2,1,1,0.877,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.
+Nếu balô xách tay vượt kích thước cho phép thì tôi phải làm gì?,1,1,1,1,0.875,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.
+Vali quá khổ thì hãng thu thêm mấy trăm nghìn vậy?,0,0,1,0,0.815,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.
+Tra giúp tôi xem hãng đã tìm ra chiếc túi bị mất của tôi chưa?,0,0,2,0,0.824,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.
+Tôi có được mang theo hai chiếc laptop trên chuyến bay không?,0,0,2,0,0.863,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.
+Chuyến bay của tôi khởi hành ở cửa số mấy?,0,0,2,0,0.835,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.

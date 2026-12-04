@@ -1,0 +1,9 @@
+﻿cau_hoi,mong_doi,tfidf,faiss_quy_tac,ket_hop,theo_y,diem_faiss,ly_do
+Cái túi của em bự quá không mang vừa lên khoang thì giờ xử lý sao?,1,0,1,0,1,0.815,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.
+Máy tính xách tay nên bỏ trong hành lý nào cho đỡ hư?,2,2,2,2,2,0.907,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.
+Em mang laptop đi thì cất đâu cho an tâm?,2,0,2,0,2,0.86,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.
+Nếu hành lý mang lên cabin vượt kích cỡ cho phép thì tôi cần làm gì?,1,1,1,1,1,0.898,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.
+Vali của tôi quá khổ thì ký gửi có tốn thêm đồng nào không?,0,0,1,0,0,0.821,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.
+Một người được đem tối đa mấy máy tính cá nhân lên khoang?,0,2,2,2,0,0.856,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.
+Tôi phải đợi bao lâu mới nhận lại được túi bị mất?,0,0,1,0,0,0.809,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.
+Tôi có được bỏ laptop vào hành lý xách tay trên chuyến bay của một hãng khác không?,0,2,2,2,0,0.886,FAQ đứng đầu đạt ngưỡng và câu hỏi đã qua các quy tắc kiểm tra.

@@ -1,0 +1,64 @@
+import pandas as pd
+import streamlit as st
+
+from database import connect
+
+
+def hien_thi_thong_ke():
+    st.title("Thống kê hỗ trợ khách hàng")
+
+    with connect() as db:
+        du_lieu = pd.read_sql_query("""
+            SELECT
+                i.id,
+                i.created_at AS thoi_diem,
+                i.outcome AS ket_qua,
+                i.topic AS chu_de,
+                t.status AS trang_thai_phieu
+            FROM interaction AS i
+            LEFT JOIN ticket AS t ON t.interaction_id = i.id
+            ORDER BY i.id
+        """, db)
+
+    if du_lieu.empty:
+        st.info("Chưa có lượt hỏi. Hãy gửi một câu hỏi ở trang Hỏi đáp.")
+        return
+
+    tong_luot = len(du_lieu)
+    bot_tra_loi = int(du_lieu["ket_qua"].eq("answered").sum())
+    chuyen_nhan_vien = int(du_lieu["ket_qua"].eq("handoff").sum())
+    ty_le_chuyen = chuyen_nhan_vien / tong_luot
+    phieu_moi = int(du_lieu["trang_thai_phieu"].eq("Mới").sum())
+
+    cot1, cot2, cot3, cot4 = st.columns(4)
+    cot1.metric("Tổng lượt hỏi", tong_luot)
+    cot2.metric("Bot đã trả lời", bot_tra_loi)
+    cot3.metric("Chuyển nhân viên", chuyen_nhan_vien)
+    cot4.metric("Phiếu đang chờ", phieu_moi)
+
+    st.caption(f"Tỷ lệ lượt hỏi chuyển cho nhân viên: {ty_le_chuyen:.1%}")
+
+    thoi_diem = pd.to_datetime(du_lieu["thoi_diem"], utc=True)
+    du_lieu["Ngày"] = thoi_diem.dt.tz_convert("Asia/Ho_Chi_Minh").dt.date
+
+    st.subheader("Số lượt hỏi theo ngày")
+    theo_ngay = (
+        du_lieu.groupby("Ngày")
+        .size()
+        .reset_index(name="Số lượt hỏi")
+    )
+    st.bar_chart(theo_ngay, x="Ngày", y="Số lượt hỏi")
+
+    st.subheader("Chủ đề bot đã trả lời")
+    da_tra_loi = du_lieu[du_lieu["ket_qua"] == "answered"]
+
+    if da_tra_loi.empty:
+        st.info("Chưa có lượt nào được bot trả lời.")
+    else:
+        theo_chu_de = (
+            da_tra_loi.groupby("chu_de")
+            .size()
+            .reset_index(name="Số lượt")
+            .rename(columns={"chu_de": "Chủ đề"})
+        )
+        st.bar_chart(theo_chu_de, x="Chủ đề", y="Số lượt")  

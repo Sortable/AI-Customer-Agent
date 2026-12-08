@@ -1,0 +1,32 @@
+.th-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
+}
+
+.th-logo {
+    font-size: 1.6rem;
+    color: #b6e78c;
+    text-shadow: 0 0 12px rgba(182, 231, 140, 0.8);
+}
+
+.th-brand-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f1f5ef;
+    letter-spacing: 0.02em;
+}
+
+.th-brand-sub {
+    font-size: 0.75rem;
+    color: #9fe8c4;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    border-left: 1px solid rgba(182, 231, 140, 0.4);
+    padding-left: 0.75rem;
+}
+
+h1 {
+    text-align: center;
+}

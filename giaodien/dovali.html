@@ -1,0 +1,22 @@
+<section class="dovali" aria-label="Tính tổng kích thước vali">
+<style>
+.dovali{border:1px solid #86aaa5;border-radius:14px;padding:18px;margin:4px 0}.dovali .chieu{display:flex;gap:12px;flex-wrap:wrap}.dovali label{flex:1;min-width:100px;font-weight:600}.dovali input{display:block;width:100%;box-sizing:border-box;padding:9px;border:1px solid #789992;border-radius:7px;background:white;color:#163635;font:inherit}.dovali output{display:block;margin-top:12px;font-weight:650}
+</style>
+<div class="chieu">
+<label>Dài (cm)<input type="number" min="0.01" step="any" inputmode="decimal"></label>
+<label>Rộng (cm)<input type="number" min="0.01" step="any" inputmode="decimal"></label>
+<label>Cao (cm)<input type="number" min="0.01" step="any" inputmode="decimal"></label>
+</div><output aria-live="polite">Nhập ba kích thước để tính tổng.</output>
+</section>
+<script>
+for (const form of document.querySelectorAll(".dovali")) {
+  form.oninput = () => {
+    const values = Array.from(form.querySelectorAll("input"), field => field.valueAsNumber);
+    const valid = values.every(value => Number.isFinite(value) && value > 0);
+    const total = values.reduce((sum, value) => sum + value, 0);
+    form.querySelector("output").textContent = valid && Number.isFinite(total)
+      ? "Tổng ba chiều: " + total.toLocaleString("vi-VN", {maximumFractionDigits: 2}) + " cm"
+      : "Nhập đủ ba kích thước lớn hơn 0.";
+  };
+}
+</script>

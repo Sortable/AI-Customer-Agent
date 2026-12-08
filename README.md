@@ -27,10 +27,28 @@ Dữ liệu được lưu tại `data/support.db`. Bảng `faq` lưu kiến th�
 
 ## Chức năng
 
-- Hỏi đáp: tra cứu chính sách, xem nguồn hoặc yêu cầu nhân viên hỗ trợ.
+- Hỏi đáp: tra cứu chính sách, hiểu câu hỏi nối tiếp theo ngữ cảnh, hiển thị FAQ khớp kèm mức khớp, xem nguồn hoặc yêu cầu nhân viên hỗ trợ.
 - Quản lý FAQ: thêm, xem, sửa, xóa và tìm kiếm câu hỏi.
 - Phiếu hỗ trợ: xem câu hỏi của khách và cập nhật trạng thái xử lý.
 - Thống kê: xem lượt hỏi theo ngày, các chủ đề bot đã trả lời và số phiếu đang chờ.
+
+## Đăng nhập và phân quyền
+
+Mọi người dùng đều đăng nhập trước khi dùng ứng dụng. Có ba vai trò:
+
+- `khach` — khách hàng: Trang chủ, Hỏi đáp, Tra cứu hành lý.
+- `nhan_vien` — nhân viên hỗ trợ: các trang của khách và thêm Phiếu hỗ trợ.
+- `quan_tri` — quản trị viên: toàn quyền, gồm Quản lý FAQ, Thống kê và Quản lý tài khoản.
+
+Lần chạy đầu tiên hệ thống tự tạo ba tài khoản mặc định (nên đổi mật khẩu ngay sau khi đăng nhập):
+
+| Tên đăng nhập | Mật khẩu | Vai trò |
+| --- | --- | --- |
+| `admin` | `admin123` | Quản trị |
+| `nhanvien` | `nhanvien123` | Nhân viên |
+| `khach` | `khach123` | Khách |
+
+Mật khẩu được băm bằng PBKDF2-HMAC-SHA256 kèm muối ngẫu nhiên và lưu tại bảng `users` trong `data/support.db`. Quản trị viên dùng trang **Quản lý tài khoản** để thêm, đổi vai trò, đặt lại mật khẩu và xóa tài khoản.
 
 ## Kiểm tra nhanh
 
@@ -45,4 +63,15 @@ Trong mục Hỏi đáp, chọn “Tra cứu chính sách hành lý” cho cả 
 .\.venv\Scripts\python.exe danhgia.py kichthuoc.csv
 ```
 
-Kết quả từng câu được ghi vào `data/ketqua-kichthuoc.csv`. Trong các bộ kiểm thử, nhãn `0` biểu thị chuyển nhân viên, các nhãn dương là ID của FAQ mong đợi.
+Kết quả từng câu được ghi vào `data/ketqua/ketqua-kichthuoc.csv`. Trong các bộ kiểm thử, nhãn `0` biểu thị chuyển nhân viên, các nhãn dương là ID của FAQ mong đợi.
+## Giao diện và công cụ C++
+
+Trong Hỏi đáp, mở **Tính tổng kích thước vali**, nhập ba chiều theo cm. HTML và CSS trình bày biểu mẫu; JavaScript cộng số ngay trên trình duyệt. Ví dụ 70, 50, 38 cho tổng 158 cm. Kết quả là phép đo, việc áp dụng chính sách được tra qua FAQ.
+
+Trong PowerShell ở thư mục chứa app.py, biên dịch một lần với MinGW g++:
+
+```powershell
+g++ -std=c++17 -O2 -static congcu/cham.cpp -o congcu/cham.exe
+```
+
+Vào **Thống kê → So sánh kết quả kiểm thử bằng C++**, chọn bảng CSV rồi nhấn **Chấm kết quả**. Python đọc CSV bằng Pandas và gửi từng cặp nhãn kỳ vọng, dự đoán qua đầu vào chuẩn. C++ đếm số đúng và số lần trả lời khi đáng lẽ cần chuyển nhân viên. Có thể chạy web trước khi biên dịch.

@@ -1,3 +1,4 @@
+from giaodien.kiemtra import kiemtra
 import pandas as pd
 import streamlit as st
 
@@ -6,6 +7,9 @@ from database import connect
 
 def hien_thi_thong_ke():
     st.title("Thống kê hỗ trợ khách hàng")
+
+    with st.expander("So sánh kết quả kiểm thử bằng C++"):
+        kiemtra()
 
     with connect() as db:
         du_lieu = pd.read_sql_query("""

@@ -50,6 +50,16 @@ def init_db():
                 status TEXT NOT NULL DEFAULT 'Mới'
                     CHECK (status IN ('Mới', 'Đã xử lý'))
             );
+
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY,
+                username TEXT NOT NULL UNIQUE,
+                full_name TEXT NOT NULL,
+                password_hash TEXT NOT NULL,
+                role TEXT NOT NULL
+                    CHECK (role IN ('khach', 'nhan_vien', 'quan_tri')),
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            );
         """)
 
 

@@ -1,0 +1,15 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./modau.html";
+@source "./tracuu.py";
+@source "./trangchu.html";
+
+.hl-trangchu {
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgb(115 166 76 / 18%),
+    transparent 65%
+  );
+  border-bottom: 1px solid rgb(182 231 140 / 20%);
+}

@@ -1,0 +1,25 @@
+{
+  "name": "ai-customer-agent",
+  "version": "1.0.0",
+  "description": "Ứng dụng Streamlit hỗ trợ khách tra cứu chính sách hành lý của Vietnam Airlines bằng tiếng Việt. Khi tìm được FAQ phù hợp, ứng dụng hiển thị câu trả lời và đường dẫn nguồn. Khi khách cần nhân viên kiểm tra một trường hợp cụ thể, ứng dụng tạo phiếu hỗ trợ và trả mã phiếu.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sortable/AI-Customer-Agent.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Sortable/AI-Customer-Agent/issues"
+  },
+  "homepage": "https://github.com/Sortable/AI-Customer-Agent#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

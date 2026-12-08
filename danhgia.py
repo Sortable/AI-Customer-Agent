@@ -1,16 +1,15 @@
 import pandas as pd
 import sys
-from locy import chon_theo_y
+from database import DATA_DIR, connect
 from sentence_transformers import SentenceTransformer
 
-from database import DATA_DIR, connect
-from retrieval import find_faq
-from timlocal import chon_faq, tao_chi_muc, tim_theo_nghia
-
+from xuly.locy import chon_theo_y
+from xuly.retrieval import find_faq
+from xuly.timlocal import chon_faq, tao_chi_muc, tim_theo_nghia
 
 def chay_danh_gia():
     ten_bo = sys.argv[1] if len(sys.argv) > 1 else "botest.csv"
-    tep_test = DATA_DIR / ten_bo
+    tep_test = DATA_DIR / "kiemthu" / ten_bo
     bo_test = pd.read_csv(tep_test, encoding="utf-8-sig")
 
     with connect() as db:
@@ -54,7 +53,9 @@ def chay_danh_gia():
         })
 
     bang = pd.DataFrame(cac_dong)
-    duong_dan = DATA_DIR / f"ketqua-{tep_test.stem}.csv"
+    thu_muc_ket_qua = DATA_DIR / "ketqua"
+    thu_muc_ket_qua.mkdir(exist_ok=True)
+    duong_dan = thu_muc_ket_qua / f"ketqua-{tep_test.stem}.csv"    
     bang.to_csv(duong_dan, index=False, encoding="utf-8-sig")
 
     can_chuyen = bang["mong_doi"].eq(0)

@@ -1,5 +1,11 @@
 from pathlib import Path
+
 import streamlit as st
+import requests
+
+from xuly.chiadoan import chiadoan
+from xuly.timpdf import choncau
+from xuly.sinh import sinhtraloi
 
 from xuly.locy import chon_theo_y
 from xuly.ngucanh import mo_rong_cau_hoi, sap_xep_theo_chu_de
@@ -29,6 +35,49 @@ def nap_chi_muc(noi_dung_faq):
         for cau_hoi, tra_loi in noi_dung_faq
     ]
     return tao_chi_muc(nap_mo_hinh(), danh_sach)
+
+@st.cache_resource(max_entries=2)
+def nappdf(tep, nguon, phienban):
+    cacdoan = list(chiadoan(tep, nguon))
+    if not cacdoan:
+        return cacdoan, None
+
+    dulieu = [{"question": "", "answer": doan["noidung"]} for doan in cacdoan]
+    return cacdoan, tao_chi_muc(nap_mo_hinh(), dulieu)
+
+
+def hoipdf(cauhoi):
+    tep = Path(__file__).resolve().parents[1] / "data" / "tailieu" / "hanhly.pdf"
+    nguon = "https://www.vietnamairlines.com/go/vi/help-desk/common-topics/Baggage/checked-baggage-regulations"
+    diem = None
+    lydo = "Tài liệu hiện có chưa đủ thông tin để trả lời."
+
+    try:
+        cacdoan, chimuc = nappdf(tep, nguon, tep.stat().st_mtime_ns)
+        if chimuc is not None:
+            ketqua = tim_theo_nghia(nap_mo_hinh(), chimuc, cacdoan, cauhoi)
+            if ketqua:
+                doan, diem = ketqua[0]
+                cau = choncau(cauhoi, doan["noidung"])
+                if cau:
+                    traloi = f"{cau}\n\nNguồn: {doan['tep']}, trang {doan['trang']}."
+                    save_result(
+                        question=cauhoi,
+                        answer=traloi,
+                        outcome="answered",
+                        topic="Hành lý ký gửi",
+                        url=doan["nguon"],
+                        score=diem,
+                    )
+                    return {"tra_loi": traloi, "nguon": doan["nguon"], "faq": None}
+    except FileNotFoundError:
+        lydo = "Trợ lý chưa tìm thấy tệp chính sách."
+    except requests.RequestException:
+        lydo = "Trợ lý tạm thời chưa kết nối được với mô hình."
+
+    traloi = f"{lydo} Yêu cầu đã được chuyển cho nhân viên."
+    ma = save_result(question=cauhoi, answer=traloi, outcome="handoff", score=diem)
+    return {"tra_loi": f"{traloi} Mã phiếu: #{ma}.", "nguon": None, "faq": None}
 
 def xu_ly_cau_hoi(cau_hoi, can_nhan_vien, ngu_canh=None):
     faq = None
@@ -62,29 +111,42 @@ def xu_ly_cau_hoi(cau_hoi, can_nhan_vien, ngu_canh=None):
             if ket_qua:
                 diem = ket_qua[0][1]
 
+        loi_mo_hinh = False
+
     if faq is not None:
-        save_result(
-            question=cau_hoi,
-            answer=faq["answer"],
-            outcome="answered",
-            topic=faq["topic"],
-            url=faq["source_url"],
-            score=diem,
-        )
-        return {
-            "tra_loi": faq["answer"],
-            "nguon": faq["source_url"],
-            "faq": {
-                "cau_hoi": faq["question"],
-                "chu_de": faq["topic"],
-                "diem": diem,
-            },
-        }
+        try:
+            with st.spinner("Đang soạn câu trả lời từ chính sách..."):
+                traloi = sinhtraloi(cau_hoi_mo_rong, faq)
+        except requests.RequestException:
+            loi_mo_hinh = True
+            traloi = None
+
+        if traloi:
+            save_result(
+                question=cau_hoi,
+                answer=traloi,
+                outcome="answered",
+                topic=faq["topic"],
+                url=faq["source_url"],
+                score=diem,
+            )
+
+            return {
+                "tra_loi": traloi,
+                "nguon": faq["source_url"],
+                "faq": {
+                    "cau_hoi": faq["question"],
+                    "chu_de": faq["topic"],
+                    "diem": diem,
+                },
+            }
 
     if can_nhan_vien:
         tra_loi = "Yêu cầu của bạn đã được ghi nhận để nhân viên xem xét."
+    elif loi_mo_hinh:
+        tra_loi = "Trợ lý tạm thời chưa tạo được câu trả lời. Yêu cầu đã được chuyển cho nhân viên."
     else:
-        tra_loi = "Mình chưa tìm thấy câu trả lời phù hợp trong kho FAQ. Yêu cầu của bạn đã được ghi nhận để nhân viên xem xét."
+        tra_loi = "Thông tin hiện có chưa đủ để trả lời. Yêu cầu đã được chuyển cho nhân viên."
 
     ma_phieu = save_result(
         question=cau_hoi,
@@ -109,7 +171,7 @@ def hien_thi_hoi_dap():
 
     hinh_thuc = st.radio(
         "Bạn cần hỗ trợ gì?",
-        ["Tra cứu chính sách hành lý", "Nhờ nhân viên hỗ trợ"],
+        ["Tra cứu chính sách hành lý", "Tra cứu tài liệu PDF", "Nhờ nhân viên hỗ trợ"],
         horizontal=True,
     )
 
@@ -136,9 +198,13 @@ def hien_thi_hoi_dap():
         return
 
     cau_hoi = cau_hoi.strip()
-    can_nhan_vien = hinh_thuc == "Nhờ nhân viên hỗ trợ"
-    ket_qua = xu_ly_cau_hoi(cau_hoi, can_nhan_vien, ngu_canh)
-
+    if hinh_thuc == "Tra cứu tài liệu PDF":
+        with st.spinner("Đang tìm câu trả lời trong PDF..."):
+            ket_qua = hoipdf(cau_hoi)
+    else:
+        can_nhan_vien = hinh_thuc == "Nhờ nhân viên hỗ trợ"
+        ket_qua = xu_ly_cau_hoi(cau_hoi, can_nhan_vien, ngu_canh)
+    
     lich_su.append({"vai_tro": "user", "noi_dung": cau_hoi})
     lich_su.append({
         "vai_tro": "assistant",

@@ -8,20 +8,36 @@ Dự án được phát triển trên Windows với Python 3.14.7. Phiên bản 
 
 ## Cài đặt và chạy
 
+Cài [Ollama cho Windows](https://ollama.com/download/windows) và mở ứng dụng Ollama. Trong PowerShell, tải mô hình ở lần cài đầu tiên:
+
+```powershell
+ollama pull qwen2.5:3b
+ollama list
+```
+
+Khi danh sách hiện `qwen2.5:3b`, giữ Ollama đang chạy rồi tiếp tục các lệnh Python bên dưới.
+
 Mở PowerShell tại thư mục chứa `app.py`, sau đó chạy lần lượt:
 
 ```powershell
+$env:PYTHONUTF8 = "1"
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe import_data.py
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
+Dòng `PYTHONUTF8` giúp các lệnh trên không lỗi mã hóa tiếng Việt khi đường dẫn thư mục hoặc màn hình console dùng bảng mã không phải UTF-8.
+
 Mở địa chỉ `Local URL` hiện trong terminal. Giữ terminal đang chạy trong lúc sử dụng ứng dụng.
 
 ## Dữ liệu
 
 File `data/faq_raw.csv` chứa chủ đề, câu hỏi, câu trả lời và URL của trang chính sách Vietnam Airlines tương ứng. Script `import_data.py` dùng Pandas để chuẩn hóa văn bản, lọc dòng thiếu thông tin, loại câu hỏi trùng và nhập FAQ vào SQLite.
+
+Tệp `data/tailieu/hanhly.pdf` là bản lưu của trang [Quy định về trọng lượng và kích thước hành lý ký gửi của Vietnam Airlines](https://www.vietnamairlines.com/go/vi/help-desk/common-topics/Baggage/checked-baggage-regulations). Nếu cần tạo lại tệp, mở trang nguồn, nhấn Ctrl + P, chọn lưu thành PDF và đặt đúng đường dẫn trên.
+
+Ở chế độ **Tra cứu tài liệu PDF**, ứng dụng đọc văn bản theo trang, chia thành các đoạn và dùng FAISS để tìm đoạn gần nghĩa với câu hỏi. Khi trả lời được, ứng dụng hiển thị câu trích từ tài liệu, tên tệp, số trang và liên kết nguồn. Khi tài liệu thiếu thông tin, ứng dụng tạo phiếu để nhân viên xử lý.
 
 Dữ liệu được lưu tại `data/support.db`. Bảng `faq` lưu kiến thức của bot, bảng `interaction` lưu từng lượt hỏi và bảng `ticket` lưu các phiếu chuyển nhân viên.
 

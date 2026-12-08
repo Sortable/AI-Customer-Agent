@@ -1,3 +1,5 @@
+from functools import lru_cache
+
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -6,15 +8,19 @@ from database import connect
 THRESHOLD = 0.32
 
 
+@lru_cache(maxsize=2)
+def lapbang(texts):
+    vectorizer = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5))
+    return vectorizer, vectorizer.fit_transform(texts)
+
+
 def find_faq(question, rows):
     question = question.strip()
     if not question or not rows:
         return None, None
 
-    texts = [f"{row['question']} {row['answer']}" for row in rows]
-
-    vectorizer = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5))
-    faq_vectors = vectorizer.fit_transform(texts)
+    texts = tuple(f"{row['question']} {row['answer']}" for row in rows)
+    vectorizer, faq_vectors = lapbang(texts)
     question_vector = vectorizer.transform([question])
 
     scores = cosine_similarity(question_vector, faq_vectors)[0]

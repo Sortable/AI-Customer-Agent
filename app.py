@@ -18,7 +18,6 @@ seed_tai_khoan_mac_dinh()
 
 thumuc = Path(__file__).resolve().parent / "giaodien"
 
-# (nhãn điều hướng, tiêu đề trang)
 TRANG = {
     "khampa": ("Khám phá", "Khám phá"),
     "hoidap": ("Hỏi đáp", "Hỏi đáp"),
@@ -63,6 +62,9 @@ def dang_xuat():
     st.session_state.pop("ngu_canh", None)
 
 
+st.html(thumuc / "assets" / "header.css")
+st.html(thumuc / "assets" / "header.html")
+
 if "nguoi_dung" not in st.session_state:
     hien_thi_dang_nhap()
     st.stop()
@@ -71,41 +73,28 @@ nguoi_dung = st.session_state["nguoi_dung"]
 vai_tro = nguoi_dung["role"]
 cac_trang = VAI_TRO_TRANG[vai_tro]
 
-st.html(thumuc / "tailwind.css")
-st.html(thumuc / "header.css")
+st.html(thumuc / "assets" / "tailwind.css")
 
-trai, phai = st.columns([3, 1], vertical_alignment="center")
-with trai:
-    st.html(thumuc / "header.html")
-with phai:
-    tai_khoan, dang_xuat_cot = st.columns([2, 1], vertical_alignment="center")
-    with tai_khoan:
-        st.markdown(
-            f"👤 **{nguoi_dung['full_name']}** · {TEN_VAI_TRO[vai_tro]}"
-        )
-    with dang_xuat_cot:
-        st.button(
-            "Đăng xuất",
-            on_click=dang_xuat,
-            key="nut_dang_xuat",
-            width="stretch",
-        )
+tai_khoan, dang_xuat_cot = st.columns([5, 1], vertical_alignment="center")
+with tai_khoan:
+    st.markdown(f"**{nguoi_dung['full_name']}** · {TEN_VAI_TRO[vai_tro]}")
+with dang_xuat_cot:
+    st.button("Đăng xuất", on_click=dang_xuat, key="nut_dang_xuat", width="stretch")
 
+st.session_state.setdefault("trang", cac_trang[0])
 trang = st.segmented_control(
     "Điều hướng",
     options=cac_trang,
     format_func=lambda khoa: TRANG[khoa][0],
-    default=cac_trang[0],
     key="trang",
     label_visibility="collapsed",
     width="stretch",
 )
 
 if trang == "khampa":
-    st.html(thumuc / "trangchu.html")
+    st.html(thumuc / "assets" / "trangchu.html")
 
-    trai, giua, phai = st.columns([1, 2, 1])
-    with giua:
+    with st.container(key="nutkhampha"):
         hoi, xem = st.columns(2)
         hoi.button(
             "Hỏi trợ lý",

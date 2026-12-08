@@ -1,0 +1,16 @@
+[data-testid="stForm"] {
+    border: 1px solid #c7dbdc;
+    border-radius: 1rem;
+    background: #fff;
+    padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.hl-dangnhap {
+    max-width: 52rem;
+    margin: 1rem auto .5rem;
+    text-align: center;
+}
+
+.hl-dangnhap .hl-mo {
+    margin-inline: auto;
+}

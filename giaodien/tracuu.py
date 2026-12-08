@@ -5,7 +5,7 @@ import streamlit as st
 
 def tracuu():
     thumuc = Path(__file__).resolve().parent
-    st.html(thumuc / "tailwind.css")
+    st.html(thumuc / "assets" / "tailwind.css")
 
     st.title("Tra cứu hành lý")
     st.write("Chọn chủ đề để mở hướng dẫn chính thức của Vietnam Airlines.")

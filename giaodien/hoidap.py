@@ -164,10 +164,10 @@ def xu_ly_cau_hoi(cau_hoi, can_nhan_vien, ngu_canh=None):
 
 def hien_thi_hoi_dap():
     thu_muc = Path(__file__).resolve().parent
-    st.html(thu_muc / "tailwind.css")
-    st.html(thu_muc / "modau.html")
+    st.html(thu_muc / "assets" / "tailwind.css")
+    st.html(thu_muc / "assets" / "modau.html")
     with st.expander("Tính tổng kích thước vali"):
-        st.html(thu_muc / "dovali.html", unsafe_allow_javascript=True)
+        st.html(thu_muc / "assets" / "dovali.html", unsafe_allow_javascript=True)
 
     hinh_thuc = st.radio(
         "Bạn cần hỗ trợ gì?",

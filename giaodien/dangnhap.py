@@ -7,8 +7,8 @@ from auth import xac_thuc
 
 def hien_thi_dang_nhap():
     thu_muc = Path(__file__).resolve().parent
-    st.html(thu_muc / "dangnhap.css")
-    st.html(thu_muc / "dangnhap.html")
+    st.html(thu_muc / "assets" / "dangnhap.css")
+    st.html(thu_muc / "assets" / "dangnhap.html")
 
     _, cot, _ = st.columns([1, 2, 1])
     with cot:

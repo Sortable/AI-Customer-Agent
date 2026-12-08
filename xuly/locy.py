@@ -36,6 +36,10 @@ def chon_theo_y(cau_hoi, faq_tfidf, faq_faiss):
 
     noi_dung = " ".join(cau_hoi.casefold().split())
 
+    hoi_cua = any(cum in noi_dung for cum in ("cửa số mấy", "cửa nào", "cổng nào", "cổng số mấy"))
+    if hoi_cua and any(cum in noi_dung for cum in ("chuyến bay", "khởi hành", "lên máy bay")):
+        return None
+
     dau_hieu_ho_so = (
         "yêu cầu của tôi", "yêu cầu của mình", "yêu cầu của em",
         "đăng ký của tôi", "đăng ký của mình", "đăng ký của em",
